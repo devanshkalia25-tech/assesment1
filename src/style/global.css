@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap");
+
+/* ── THEME TOKENS ─────────────────────────────────────── */
+:root,
+[data-theme="light"] {
+  --bg:         #f4f6fa;
+  --bg2:        #eaecf2;
+  --bg3:        #dde0eb;
+  --border:     #c8cedd;
+  --text:       #111827;
+  --text2:      #4b5563;
+  --accent:     #0077ff;
+  --accent2:    #e0143c;
+  --accent3:    #5c9e00;
+  --card:       #ffffff;
+  --shadow:     0 8px 40px rgba(0,0,0,.08);
+  --glow:       0 0 40px rgba(0,119,255,.12);
+  --radius:     12px;
+  --nav-h:      68px;
+}
+
+[data-theme="dark"] {
+  --bg:         #080b10;
+  --bg2:        #0e1319;
+  --bg3:        #161d28;
+  --border:     #1e2d3d;
+  --text:       #e8edf3;
+  --text2:      #8899aa;
+  --accent:     #00e5ff;
+  --accent2:    #ff4d6d;
+  --accent3:    #b8ff57;
+  --card:       #0d1520;
+  --shadow:     0 8px 40px rgba(0,229,255,.08);
+  --glow:       0 0 40px rgba(0,229,255,.15);
+}
+
+/* ── RESET ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: "DM Mono", monospace;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background .3s, color .3s;
+}
+
+h1,h2,h3,h4,h5 {
+  font-family: "Syne", sans-serif;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: inherit; }
+ul { list-style: none; }
+
+/* ── LAYOUT HELPERS ───────────────────────────────────── */
+.container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+}
+
+section { padding: 100px 0; }
+
+.section-title {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 0.25em;
+}
+
+.section-title span { color: var(--accent); }
+
+.section-sub {
+  color: var(--text2);
+  font-size: .875rem;
+  margin-bottom: 3rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* ── SCROLLBAR ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+
+/* ── SELECTION ────────────────────────────────────────── */
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ── UTILITY ──────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-size: .72rem;
+  font-family: "DM Mono", monospace;
+  padding: .2em .65em;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  background: var(--bg3);
+  letter-spacing: .04em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .7em 1.6em;
+  border-radius: 6px;
+  font-family: "Syne", sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all .22s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+.btn-primary:hover {
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+/* ── NOISE OVERLAY ────────────────────────────────────── */
+.app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 200px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .4;
+}
+
+/* ── FADE IN ANIMATION ────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .6s ease both; }
+.delay-1 { animation-delay: .1s; }
+.delay-2 { animation-delay: .2s; }
+.delay-3 { animation-delay: .3s; }
+.delay-4 { animation-delay: .4s; }
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0; }
+}

@@ -1,0 +1,179 @@
+.projects-section {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.projects-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2.5rem;
+}
+
+/* ── Project Card ───────────────────────── */
+.project-card-v2 {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+  height: 100%;
+}
+
+.project-card-v2:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* ── Card Top Header ────────────────────── */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.project-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(0, 119, 255, 0.08);
+  color: var(--accent);
+  transition: transform 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.project-card-v2:hover .project-icon-wrapper {
+  background: var(--accent);
+  color: var(--bg);
+  transform: scale(1.05);
+}
+
+.project-links {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.icon-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--text2);
+  transition: all 0.2s;
+}
+
+.icon-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--bg3);
+  transform: scale(1.05);
+}
+
+/* ── Card Body Content ──────────────────── */
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-title-v2 {
+  font-size: 1.4rem;
+  font-weight: 750;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.project-desc-v2 {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text2);
+}
+
+/* ── Key Features Checklist ────────────── */
+.project-features {
+  margin: 0.8rem 0;
+  padding: 1rem;
+  background: var(--bg2);
+  border-radius: 8px;
+}
+
+.features-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.03em;
+}
+
+.project-features ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.project-features li {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text2);
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.project-features li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent2);
+  font-size: 0.75rem;
+}
+
+/* ── Card Footer Tags ───────────────────── */
+.card-footer {
+  margin-top: 1.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tag-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text2);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+}
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 900px) {
+  .projects-grid-v2 {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card-v2 {
+    padding: 1.5rem;
+  }
+}

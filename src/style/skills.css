@@ -1,0 +1,119 @@
+.skills-section {
+  position: relative;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* ── Skill Category Card ────────────────── */
+.skill-category-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+
+.skill-category-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(0, 119, 255, 0.08);
+  color: var(--accent);
+  transition: transform 0.3s;
+}
+
+.skill-category-card:hover .category-icon {
+  transform: scale(1.08) rotate(5deg);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.category-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.category-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Skill Items ────────────────────────── */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.skill-percentage {
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--accent2);
+}
+
+/* ── Progress Bar ───────────────────────── */
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: var(--bg3);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent3));
+  transition: width 1.2s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 480px) {
+  .skill-category-card {
+    padding: 1.5rem;
+  }
+}
